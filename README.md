@@ -62,9 +62,19 @@ dotnet publish "AvalonMouse.csproj" -p:PublishProfile=Properties/PublishProfiles
 
 O comando gera o executável `AvalonMouse` e o pacote `AvalonMouse.app` em
 `bin/Publish/osx-x64/`. O pacote usa `src/resources/mouse.icns` como ícone e
-pode ser aberto pelo Finder. A publicaçãos inclui o runtime do .NET e as bibliotecas
-nativas; o computador de destino não precisa instalar o .NET. As bibliotecas
+pode ser aberto pelo Finder. O bundle recebe uma assinatura ad-hoc para manter
+sua integridade; a publicação inclui o runtime do .NET e as bibliotecas nativas,
+portanto o computador de destino não precisa instalar o .NET. As bibliotecas
 nativas são extraídas ao iniciar o aplicativo.
 
-A distribuição não é assinada nem notarizada. O Gatekeeper pode exigir que o
-usuário autorize a abertura.
+A assinatura ad-hoc não identifica um desenvolvedor e não substitui uma
+assinatura Developer ID nem a notarização. O Gatekeeper ainda pode exigir que o
+usuário autorize a abertura. Para distribuir, compacte o `AvalonMouse.app` em
+um ZIP e envie esse ZIP à release; não envie os arquivos internos separadamente.
+No macOS, gere o arquivo com:
+
+```sh
+ditto -c -k --sequesterRsrc --keepParent \
+  "bin/Publish/osx-x64/AvalonMouse.app" \
+  "AvalonMouse-macos-intel.zip"
+```

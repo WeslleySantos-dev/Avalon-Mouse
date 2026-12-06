@@ -55,4 +55,10 @@
                       Overwrite="true"
                       Encoding="UTF-8" />
   </Target>
+
+  <Target Name="SignMacOSAppBundle"
+          AfterTargets="CreateMacOSAppBundle"
+          Condition="'$(RuntimeIdentifier)' == 'osx-x64' and '$(MacOSAppBundleDir)' != ''">
+    <Exec Command="codesign --force --deep --sign - &quot;$(MacOSAppBundleDir)&quot;" />
+  </Target>
 </Project>
