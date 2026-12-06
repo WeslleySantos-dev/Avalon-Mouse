@@ -4,6 +4,15 @@ Aplicativo Avalonia para configurar mouses Attack Shark no macOS. O app localiza
 o dispositivo por IOKit e permite ler e gravar configurações compatíveis do
 mouse.
 
+<img width="1504" height="954" alt="Captura de Tela 2026-12-06 às 16 25 46" src="https://github.com/user-attachments/assets/37cb8e3d-8526-4110-8d46-bffce2a6ec95" />
+<img width="1509" height="952" alt="Captura de Tela 2026-12-06 às 16 25 58" src="https://github.com/user-attachments/assets/6d116362-a7f0-42f3-bde7-417fd3557cc2" />
+<img width="1515" height="956" alt="Captura de Tela 2026-12-06 às 16 26 04" src="https://github.com/user-attachments/assets/3ab84099-d523-44e1-a7cd-73338df9bf76" />
+
+
+
+
+
+
 ## Recursos
 
 - **DPI:** a tela lê e grava o relatório `0x04`. Ajuste seis níveis entre 100 e
