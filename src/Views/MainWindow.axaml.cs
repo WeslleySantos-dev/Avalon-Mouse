@@ -1572,7 +1572,7 @@ public partial class MainWindow : Window
                 return _mouseBitmap;
             }
 
-            using var stream = AssetLoader.Open(new Uri("avares://AvalonMouse/mouse_new.png"));
+            using var stream = AssetLoader.Open(new Uri("avares://AvalonMouse/src/resources/mouse_new.png"));
             _mouseBitmap = new Bitmap(stream);
             return _mouseBitmap;
         }

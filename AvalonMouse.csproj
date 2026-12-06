@@ -5,13 +5,54 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest></ApplicationManifest>
+    <ApplicationIcon>src/resources/mouse.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <AvaloniaResource Include="mouse_new.png" />
+    <AvaloniaResource Include="src/resources/mouse_new.png" />
     <PackageReference Include="Avalonia" Version="11.3.0" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.0" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.0" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.0" />
   </ItemGroup>
+
+  <Target Name="CreateMacOSAppBundle"
+          AfterTargets="Publish"
+          Condition="'$(RuntimeIdentifier)' == 'osx-x64' and '$(MacOSAppBundleDir)' != ''">
+    <PropertyGroup>
+      <_MacOSAppContentsDir>$(MacOSAppBundleDir)/Contents</_MacOSAppContentsDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_MacOSAppPublishFiles Include="$(PublishDir)**/*"
+                             Exclude="$(MacOSAppBundleDir)/**/*" />
+      <_MacOSInfoPlistLine Include="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;" />
+      <_MacOSInfoPlistLine Include="&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;" />
+      <_MacOSInfoPlistLine Include="&lt;plist version=&quot;1.0&quot;&gt;" />
+      <_MacOSInfoPlistLine Include="&lt;dict&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundleExecutable&lt;/key&gt;&lt;string&gt;AvalonMouse&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundleIconFile&lt;/key&gt;&lt;string&gt;mouse.icns&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundleIdentifier&lt;/key&gt;&lt;string&gt;dev.weslleysantos.avalonmouse&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundleName&lt;/key&gt;&lt;string&gt;Avalon Mouse&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundlePackageType&lt;/key&gt;&lt;string&gt;APPL&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundleShortVersionString&lt;/key&gt;&lt;string&gt;$(Version)&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;CFBundleVersion&lt;/key&gt;&lt;string&gt;$(Version)&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;LSMinimumSystemVersion&lt;/key&gt;&lt;string&gt;12.1&lt;/string&gt;" />
+      <_MacOSInfoPlistLine Include="  &lt;key&gt;NSHighResolutionCapable&lt;/key&gt;&lt;true/&gt;" />
+      <_MacOSInfoPlistLine Include="&lt;/dict&gt;" />
+      <_MacOSInfoPlistLine Include="&lt;/plist&gt;" />
+    </ItemGroup>
+
+    <MakeDir Directories="$(_MacOSAppContentsDir)/MacOS;$(_MacOSAppContentsDir)/Resources" />
+    <Copy SourceFiles="@(_MacOSAppPublishFiles)"
+          DestinationFiles="@(_MacOSAppPublishFiles->'$(_MacOSAppContentsDir)/MacOS/%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)/src/resources/mouse.icns"
+          DestinationFiles="$(_MacOSAppContentsDir)/Resources/mouse.icns"
+          SkipUnchangedFiles="true" />
+    <WriteLinesToFile File="$(_MacOSAppContentsDir)/Info.plist"
+                      Lines="@(_MacOSInfoPlistLine)"
+                      Overwrite="true"
+                      Encoding="UTF-8" />
+  </Target>
 </Project>
